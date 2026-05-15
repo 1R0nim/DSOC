@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSOC Laser Terminal Schematic</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b101e;
+            color: #4da6ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            /* Fundal tip Blueprint / Grid */
+            background-image: 
+                linear-gradient(rgba(77, 166, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(77, 166, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        #schematic-container {
+            position: relative;
+            width: 1100px; /* Lățime mărită pentru a cuprinde tot textul */
+            max-width: 95vw; /* Scalare automată pentru ecrane mai mici */
+            height: 600px;
+            background: rgba(11, 16, 30, 0.8);
+            border: 1px solid #1a365d;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            border-radius: 8px;
+        }
+
+        /* Animație pentru vibrațiile satelitului (Zgomot mecanic) */
+        @keyframes bus-vibration {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-1px, 1px); }
+            50% { transform: translate(1px, -1px); }
+            75% { transform: translate(-1px, -1px); }
+            100% { transform: translate(1px, 1px); }
+        }
+
+        /* Animație pentru pulsul laserului */
+        @keyframes laser-pulse {
+            0% { opacity: 0.6; stroke-width: 4; }
+            50% { opacity: 1; stroke-width: 6; filter: drop-shadow(0 0 8px #ff3366); }
+            100% { opacity: 0.6; stroke-width: 4; }
+        }
+
+        .vibrating-bus {
+            animation: bus-vibration 0.1s infinite;
+            transform-origin: center;
+        }
+
+        .laser-beam {
+            stroke: #ff3366;
+            animation: laser-pulse 2s infinite;
+        }
+
+        /* Stilizare pentru SVG */
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .line-tech {
+            stroke: #4da6ff;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .fill-tech {
+            fill: rgba(77, 166, 255, 0.1);
+            stroke: #4da6ff;
+            stroke-width: 2;
+        }
+
+        .fill-dark {
+            fill: #0b101e;
+            stroke: #4da6ff;
+            stroke-width: 2;
+        }
+
+        .text-label {
+            fill: #a0cdef;
+            font-size: 14px;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        .text-desc {
+            fill: #709bbd;
+            font-size: 11px;
+            pointer-events: none;
+        }
+
+        .pointer-line {
+            stroke: #709bbd;
+            stroke-width: 1;
+            stroke-dasharray: 4, 4;
+        }
+
+        /* Panou de informații (UI) */
+        .info-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 300px;
+            padding: 15px;
+            background: rgba(11, 16, 30, 0.9);
+            border: 1px solid #4da6ff;
+            border-radius: 5px;
+            pointer-events: none;
+        }
+        .info-panel h2 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: #fff;
+        }
+        .info-panel p {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .highlight-red { color: #ff3366; font-weight: bold; }
+        .highlight-blue { color: #4da6ff; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <div id="schematic-container">
+        
+        <div class="info-panel">
+            <h2>Schematic: DSOC Terminal</h2>
+            <p><strong>Vibration Isolation:</strong></p>
+            <p>The optical platform is mechanically decoupled from the main body of the satellite.</p>
+            <p>Notice how the <span class="highlight-blue">Main Bus</span> vibrates constantly (due to CMG gyroscopes and thrusters), while the <span class="highlight-red">Laser Telescope</span> remains perfectly stabilized to maintain precision for the Earth link.</p>
+        </div>
+
+        <!-- ViewBox mărit la 1100 pentru a asigura spațiul textului -->
+        <svg viewBox="0 0 1100 600">
+            <!-- GRUPUL STABILIZAT (Telescop, Gimbal, Platformă) - NU vibrează -->
+            <g id="stabilized-payload">
+                
+                <!-- Laser Beam -->
+                <line x1="600" y1="200" x2="600" y2="20" class="laser-beam" />
+                <line x1="595" y1="50" x2="605" y2="50" stroke="#ff3366" stroke-width="2" />
+                <line x1="590" y1="80" x2="610" y2="80" stroke="#ff3366" stroke-width="2" opacity="0.5" />
+
+                <!-- Oglinda Secundară (Sus) -->
+                <polygon points="585,100 615,100 600,120" class="fill-dark" />
+                <line x1="585" y1="100" x2="560" y2="100" class="line-tech" />
+                <line x1="615" y1="100" x2="640" y2="100" class="line-tech" />
+
+                <!-- Tubul Telescopului (Baffle) -->
+                <rect x="560" y="100" width="80" height="150" class="fill-tech" />
+                
+                <!-- Oglinda Primară -->
+                <path d="M 560 230 Q 600 260 640 230 L 640 250 L 560 250 Z" class="fill-dark" />
+                <rect x="595" y="240" width="10" height="20" class="fill-tech" /> <!-- Gaura centrala -->
+
+                <!-- Baza Telescopului & Cryo-cooler -->
+                <rect x="570" y="250" width="60" height="30" class="fill-tech" />
+                <rect x="635" y="260" width="20" height="15" class="fill-dark" /> <!-- Cryo -->
+
+                <!-- Gimbal 2-Axe -->
+                <path d="M 585 280 L 615 280 L 625 320 L 575 320 Z" class="fill-dark" />
+                <circle cx="600" cy="300" r="8" class="line-tech" /> <!-- Axa de rotatie -->
+                
+                <!-- Platforma Optică (Optical Bench) -->
+                <rect x="520" y="320" width="160" height="15" class="fill-tech" />
+
+            </g>
+
+            <!-- AMORTIZOARE (Leagă partea stabilă de cea care vibrează) -->
+            <g id="isolators">
+                <!-- Stânga -->
+                <path d="M 540 335 L 530 345 L 550 355 L 530 365 L 550 375 L 540 385" class="line-tech" />
+                <rect x="535" y="335" width="10" height="5" class="fill-dark" />
+                <!-- Dreapta -->
+                <path d="M 660 335 L 650 345 L 670 355 L 650 365 L 670 375 L 660 385" class="line-tech" />
+                <rect x="655" y="335" width="10" height="5" class="fill-dark" />
+            </g>
+
+            <!-- GRUPUL VIBRANT (Modulul Principal / Bus) -->
+            <g id="main-bus" class="vibrating-bus">
+                <!-- Corpul principal al satelitului -->
+                <rect x="480" y="385" width="240" height="160" class="fill-dark" />
+                <rect x="490" y="395" width="220" height="140" class="line-tech" stroke-dasharray="5,5" />
+                
+                <!-- Surse de vibrații interne (CMG / Roți de reacție) -->
+                <circle cx="540" cy="465" r="25" class="fill-tech" />
+                <circle cx="540" cy="465" r="10" class="fill-dark" />
+                <circle cx="660" cy="465" r="25" class="fill-tech" />
+                <circle cx="660" cy="465" r="10" class="fill-dark" />
+                
+                <!-- Cablaj flexibil de date (Urcă spre platforma optică) -->
+                <path d="M 600 385 Q 580 350 600 320" fill="none" stroke="#a0cdef" stroke-width="3" stroke-dasharray="2,2" />
+            </g>
+
+            <!-- ================= ETICHETE ȘI LINII DE INDICARE ================= -->
+
+            <!-- Etichetă: Laser -->
+            <text x="730" y="60" class="text-label">Laser Beam (1550 nm)</text>
+            <text x="730" y="75" class="text-desc">To Base Station (Earth)</text>
+            <line x1="720" y1="55" x2="605" y2="55" class="pointer-line" />
+
+            <!-- Etichetă: Baffle -->
+            <text x="730" y="150" class="text-label">Thermal / Optical Baffle</text>
+            <text x="730" y="165" class="text-desc">Protects mirrors from direct solar radiation</text>
+            <line x1="720" y1="145" x2="640" y2="145" class="pointer-line" />
+
+            <!-- Etichetă: Oglinda Primară -->
+            <text x="730" y="240" class="text-label">Cassegrain Primary Mirror</text>
+            <text x="730" y="255" class="text-desc">0.5-meter Aperture</text>
+            <line x1="720" y1="235" x2="640" y2="235" class="pointer-line" />
+
+            <!-- Etichetă: Gimbal -->
+            <text x="350" y="300" class="text-label" text-anchor="end">2-Axis Gimbal Mechanism</text>
+            <text x="350" y="315" class="text-desc" text-anchor="end">Allows Earth tracking independent of satellite body</text>
+            <line x1="360" y1="295" x2="575" y2="295" class="pointer-line" />
+
+            <!-- Etichetă: Platforma Optica -->
+            <text x="730" y="325" class="text-label">Optical Bench</text>
+            <text x="730" y="340" class="text-desc">Stabilized environment, micrometric tolerances</text>
+            <line x1="720" y1="320" x2="680" y2="320" class="pointer-line" />
+
+            <!-- Etichetă: Izolatoare -->
+            <text x="350" y="360" class="text-label" text-anchor="end">Vibration Isolation System (Dampers)</text>
+            <text x="350" y="375" class="text-desc" text-anchor="end">Filters high/low frequency mechanical noise</text>
+            <line x1="360" y1="355" x2="530" y2="355" class="pointer-line" />
+
+            <!-- Etichetă: Fibră/Cablu flexibil -->
+            <text x="730" y="390" class="text-label">Flexible Data Bridge</text>
+            <text x="730" y="405" class="text-desc">Wiring that does not transmit mechanical stress</text>
+            <line x1="720" y1="385" x2="600" y2="360" class="pointer-line" />
+
+            <!-- Etichetă: Bus (Vibrant) -->
+            <text x="350" y="460" class="text-label" text-anchor="end">Main Body (MOMON Bus)</text>
+            <text x="350" y="475" class="text-desc" text-anchor="end">Major source of mechanical vibrations</text>
+            <text x="350" y="490" class="text-desc" text-anchor="end">(e.g., 4x CMGs rotating at high speeds)</text>
+            <line x1="360" y1="465" x2="480" y2="465" class="pointer-line" />
+
+        </svg>
+    </div>
+
+</body>
+</html>
